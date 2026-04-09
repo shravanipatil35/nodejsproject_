@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NoteKeep - Modern Note Taking App</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <i class="fas fa-sticky-note"></i>
+          <h1>NoteKeep</h1>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search notes...">
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-category="all">
+          <i class="fas fa-home"></i>
+          <span>All Notes</span>
+        </button>
+        <button class="nav-item" data-category="work">
+          <i class="fas fa-briefcase"></i>
+          <span>Work</span>
+        </button>
+        <button class="nav-item" data-category="personal">
+          <i class="fas fa-user"></i>
+          <span>Personal</span>
+        </button>
+        <button class="nav-item" data-category="ideas">
+          <i class="fas fa-lightbulb"></i>
+          <span>Ideas</span>
+        </button>
+        <button class="nav-item" data-category="general">
+          <i class="fas fa-folder"></i>
+          <span>General</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="createNoteBtn" class="btn-create">
+          <i class="fas fa-plus"></i>
+          New Note
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="main-header">
+        <h2 id="pageTitle">All Notes</h2>
+        <div class="view-options">
+          <button id="gridViewBtn" class="view-btn active" title="Grid View">
+            <i class="fas fa-th"></i>
+          </button>
+          <button id="listViewBtn" class="view-btn" title="List View">
+            <i class="fas fa-list"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Notes Container -->
+      <div class="notes-container" id="notesContainer">
+        <div class="empty-state">
+          <i class="fas fa-inbox"></i>
+          <h3>No notes yet</h3>
+          <p>Create your first note to get started</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Note Editor Modal -->
+    <div class="modal" id="noteModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <input type="text" id="noteTitle" class="note-title-input" placeholder="Note Title">
+          <button class="modal-close" id="closeModal">&times;</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="color-picker">
+            <span>Color:</span>
+            <div class="color-options">
+              <button class="color-btn" data-color="#FFFFFF" style="background-color: #FFFFFF;" title="White"></button>
+              <button class="color-btn" data-color="#FFF3CD" style="background-color: #FFF3CD;" title="Yellow"></button>
+              <button class="color-btn" data-color="#FCE5E5" style="background-color: #FCE5E5;" title="Red"></button>
+              <button class="color-btn" data-color="#E8F5E9" style="background-color: #E8F5E9;" title="Green"></button>
+              <button class="color-btn" data-color="#E3F2FD" style="background-color: #E3F2FD;" title="Blue"></button>
+              <button class="color-btn" data-color="#F3E5F5" style="background-color: #F3E5F5;" title="Purple"></button>
+            </div>
+          </div>
+
+          <textarea id="noteContent" class="note-content" placeholder="Start typing your note..."></textarea>
+
+          <div class="note-meta">
+            <div class="meta-item">
+              <label>Category:</label>
+              <select id="noteCategory">
+                <option value="general">General</option>
+                <option value="work">Work</option>
+                <option value="personal">Personal</option>
+                <option value="ideas">Ideas</option>
+              </select>
+            </div>
+
+            <div class="meta-item">
+              <label>Priority:</label>
+              <select id="notePriority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+
+            <div class="meta-item">
+              <label>
+                <input type="checkbox" id="notePinned">
+                <span>Pin this note</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button id="deleteNoteBtn" class="btn-danger">Delete</button>
+          <div>
+            <button id="cancelBtn" class="btn-secondary">Cancel</button>
+            <button id="saveNoteBtn" class="btn-primary">Save Note</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Alert Toast -->
+    <div id="alertToast" class="alert-toast"></div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
